@@ -35,15 +35,21 @@ train ████████████████████████�
 
 Starting with one year of history, each model forecasts the next 14 days; the cut-off then moves forward 4 weeks and everything is refitted. Metrics are averaged over all windows.
 
-_Run `python -m src.backtest` and copy `results/metrics.json` here:_
+13 expanding windows, each forecasting 14 days ahead (`results/metrics.json`, per-window numbers in `results/folds.csv`):
 
 | Model | MAE (bikes/day) | MAPE | 90% interval coverage |
 |---|---|---|---|
-| Naive | – | – | – |
-| Seasonal naive | – | – | – |
-| Theta | – | – | – |
-| ETS | – | – | – |
-| Gradient boosting + weather | – | – | – |
+| Naive (yesterday) | 1,222 | 25.7% | 95.1% (very wide: ±4,100) |
+| Seasonal naive (same weekday last week) | 1,150 | 25.7% | 86.8% |
+| **Theta (weekly seasonality)** | **792** | **18.1%** | 86.3% |
+| ETS (additive trend + weekly season) | 826 | 19.0% | 83.5% |
+| Gradient boosting + weather | 1,032 | 22.6% | n/a |
+
+Theta cuts the error by about a third compared with the best naive baseline, and its 90% intervals are roughly 3,200 bikes wide against 8,300 for the naive model, which gets its coverage only by being very wide. Both statistical models slightly under-cover (about 84-86% instead of 90%), so their intervals are a little too confident. The gradient-boosting model does worse than Theta even though it is given the true weather, so the extra complexity did not pay off on this data.
+
+![Forecast](results/forecast.png)
+
+The chart shows the last window: the final two weeks of December 2012 fall far below the forecast, a holiday period that a model trained on one earlier winter cannot anticipate. That is the kind of miss the Limitations section below describes.
 
 **Important caveat (data leakage):** in the backtest the weather model is given the *actual* weather of the forecast days, which you would not know in advance. In practice it would get a weather *forecast*, so its real accuracy will be somewhat worse. The app therefore only offers the models that don't need future weather.
 

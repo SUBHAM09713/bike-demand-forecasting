@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "folds": 13,
+    "horizon_days": 14,
+    "initial_window_days": 365,
+    "step_days": 28
+  },
+  "models": {
+    "Theta (weekly seasonality)": {
+      "MAE": 791.82,
+      "MAPE_%": 18.052,
+      "coverage_90": 0.863,
+      "interval_width": 3203.283
+    },
+    "ETS (additive trend + weekly season)": {
+      "MAE": 825.909,
+      "MAPE_%": 18.979,
+      "coverage_90": 0.835,
+      "interval_width": 3182.586
+    },
+    "Gradient boosting + weather": {
+      "MAE": 1031.662,
+      "MAPE_%": 22.609,
+      "coverage_90": null,
+      "interval_width": null
+    },
+    "Seasonal naive (same weekday last week)": {
+      "MAE": 1149.643,
+      "MAPE_%": 25.674,
+      "coverage_90": 0.868,
+      "interval_width": 4673.558
+    },
+    "Naive (yesterday)": {
+      "MAE": 1221.731,
+      "MAPE_%": 25.688,
+      "coverage_90": 0.951,
+      "interval_width": 8287.026
+    }
+  }
+}
